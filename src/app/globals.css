@@ -36,3 +36,30 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Keyboard focus & motion preferences ───────────────────────────
+   Nothing in the app defined a focus indicator, so tab order was tracked
+   entirely by the UA default ring — which sits at ~1px against the near-black
+   dashboard and is easy to lose. Violet is the app's dominant accent, and it
+   reads against both the light and dark surfaces this stylesheet supports. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

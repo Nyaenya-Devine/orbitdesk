@@ -35,16 +35,16 @@ export const metadata: Metadata = {
  siteName: "OrbitDesk",
  type: "website",
  locale: "en_US",
- images: [
- { url: "/icon-512.png", width: 1024, height: 1024, alt: "OrbitDesk Logo" },
- { url: "/orbitdesk-dashboard-8k.png", width: 1200, height: 630, alt: "OrbitDesk Dashboard" },
- ],
+ // No explicit `images` here: app/opengraph-image.tsx renders a 1200x630 card
+ // at build time and Next injects it as both og:image and twitter:image. The
+ // previous entry for /orbitdesk-dashboard-8k.png pointed at a file removed in
+ // 9b96672 and 404'd on every share, and the 1024x1024 square logo was cropped
+ // to 1.91:1 by summary_large_image.
  },
  twitter: {
  card: "summary_large_image",
  title: "OrbitDesk — Modern Workplace Operations Lab",
  description: "Professional helpdesk simulator for Microsoft 365 training",
- images: ["/icon-512.png"],
  },
  manifest: "/manifest.json",
  icons: {
