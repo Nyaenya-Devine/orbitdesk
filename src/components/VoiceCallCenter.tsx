@@ -348,7 +348,9 @@ export default function VoiceCallCenter({ tickets = [], onAccept, level = 1 }: {
    // Inside useEffect, so navigator and document always exist — the typeof
    // guards that used to wrap these were unreachable-false and their
    // negation always evaluated true (CodeQL js/trivial-conditional).
-   if ('vibrate' in navigator && !isRingMuted && !document.hidden && !isAppHidden) {
+   // isAppHidden is already known false here: line 312 returns early when it is
+   // true, so re-testing it is dead (CodeQL js/trivial-conditional).
+   if ('vibrate' in navigator && !isRingMuted && !document.hidden) {
     const vibrateLoop = () => {
      try {
       if (!isRingingRef.current || isRingMuted || isAppHidden) return;

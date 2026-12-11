@@ -171,7 +171,10 @@ export default function ClassCommandCenter({ myProgress, userProfile }: Props) {
  const onlineCount = allStudents.filter((s: any) => s.status === 'online' || s.status === 'in-call').length;
 
   const handleCreateClass = () => {
- const code = `ORBIT-${new Date().getFullYear()}-${Math.random().toString(36).substring(2,6).toUpperCase()}`;
+ // classroom codes are shared with other people, so a guessable code would let
+ // an outsider join a class. crypto.randomUUID gives 122 bits of entropy in the
+ // same one line (CodeQL js/insecure-randomness).
+ const code = `ORBIT-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
  setClassCode(code);
  setShowCreateModal(false);
  // Save to localStorage for persistence
