@@ -23,16 +23,24 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install CycloneDX
-        run: npm install -g @cyclonedx/cyclonedx-npm
-
+      # Run the generator from the project, not a global install.
+      #
+      # This used to be `npm install -g @cyclonedx/cyclonedx-npm` with no
+      # version, which quietly moved to 7.x. In 7.x XML output needs
+      # xmlbuilder2 as an optional dependency, and a global install can never
+      # resolve a project-local one — so `--output-format xml` failed with
+      # "No XmlStringifier available" no matter what package.json declared.
+      #
+      # A pinned local devDependency makes the SBOM generator's own tree part
+      # of package-lock.json, and `npx --no-install` guarantees the job runs
+      # exactly that copy instead of whatever is on PATH.
       - name: Install project dependencies
         run: npm ci --ignore-scripts
 
       - name: Generate SBOM — JSON + XML
         run: |
-          cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.json --output-format json --spec-version 1.6
-          cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.xml --output-format xml --spec-version 1.6
+          npx --no-install @cyclonedx/cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.json --output-format json --spec-version 1.6
+          npx --no-install @cyclonedx/cyclonedx-npm --ignore-npm-errors --package-lock-only --output-file sbom.xml --output-format xml --spec-version 1.6
           ls -lh sbom.*
           cat sbom.json | head -n 100
 
