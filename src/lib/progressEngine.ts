@@ -35,8 +35,23 @@ export interface StudentProgress {
  }[];
 }
 
+/**
+ * Session id for a training run.
+ *
+ * This is a localStorage key (`orbitdesk_session_<id>`), not an authentication
+ * token — nothing is gated on it and it is never sent to a server — so
+ * Math.random was not a vulnerability here. It is replaced anyway because
+ * crypto.randomUUID is the same amount of code, has no collision concern even
+ * in principle, and means the next reader does not have to re-derive whether
+ * this identifier mattered. CodeQL flags any Math.random near a "session", and
+ * a false positive costs more attention than the fix does.
+ */
+function newSessionId(): string {
+  return `sess_${crypto.randomUUID()}`;
+}
+
 export const initialProgress: StudentProgress = {
- sessionId: `sess_${Math.random().toString(36).substring(7)}_${Date.now()}`,
+ sessionId: newSessionId(),
  startTime: Date.now(),
  ticketsResolved: 0,
  ticketsBreached: 0,
@@ -571,7 +586,7 @@ export function loadProgress(): StudentProgress {
  } catch {}
  }
  }
- return { ...initialProgress, sessionId: `sess_${Math.random().toString(36).substring(7)}_${Date.now()}` };
+ return { ...initialProgress, sessionId: newSessionId() };
 }
 
 export function calculateRealisticSLA(

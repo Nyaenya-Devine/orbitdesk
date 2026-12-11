@@ -108,7 +108,7 @@ export default function OrbitDeskV7() {
   // "used before declared" (react-hooks/immutability), and memoised so it can
   // safely sit in an effect dependency list.
   const addToast = useCallback((message: string, type: Toast['type'] = 'success', duration = 4000) => {
-    const id = Date.now().toString() + Math.random().toString(36).substring(7);
+    const id = crypto.randomUUID();
     setToasts(prev => [...prev, { id, message, type, duration, groupKey: message.substring(0,30) }].slice(-10));
   }, []);
 
@@ -453,7 +453,7 @@ export default function OrbitDeskV7() {
             </motion.div>
           )}
           {state.activeTab === 'class' && <motion.div key="class" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 min-h-[600px]"><ClassCommandCenter myProgress={state.progress} userProfile={state.userProfile} /></motion.div>}
-          {state.activeTab === 'assessment' && <motion.div key="assessment" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 min-h-0 overflow-y-auto"><AssessmentReport progress={state.progress} onReset={() => { if (confirm('Reset?')) { const np = { ...initialProgress, sessionId: `sess_${Math.random().toString(36).substring(7)}_${Date.now()}`, startTime: Date.now() }; dispatch({ type: 'SET_PROGRESS', progress: np }); saveProgress(np); } }} /></motion.div>}
+          {state.activeTab === 'assessment' && <motion.div key="assessment" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 min-h-0 overflow-y-auto"><AssessmentReport progress={state.progress} onReset={() => { if (confirm('Reset?')) { const np = { ...initialProgress, sessionId: `sess_${crypto.randomUUID()}`, startTime: Date.now() }; dispatch({ type: 'SET_PROGRESS', progress: np }); saveProgress(np); } }} /></motion.div>}
         </AnimatePresence>
       </main>
 

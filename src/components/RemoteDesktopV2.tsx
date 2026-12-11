@@ -25,7 +25,7 @@ export default function RemoteDesktopV2({ ticket, isOpen, onClose, onAction, bit
  const [showConsent, setShowConsent] = useState(false);
  // One session id for the lifetime of this session — the previous version
  // regenerated it on every render, so the id visibly flickered.
- const [sessionId] = useState(() => Math.random().toString(36).substring(2, 8).toUpperCase());
+ const [sessionId] = useState(() => crypto.randomUUID().slice(0, 6).toUpperCase());
  // Read through refs inside the connection-flow effect: including `onAction`
  // or `localBitLockerFixed` in that effect's dependency list would restart the
  // whole RDP demo on every parent render
