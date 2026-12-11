@@ -336,7 +336,7 @@ export default function VoiceCallCenter({ tickets = [], onAccept, level = 1 }: {
      setTimeout(() => {
       try { osc1.stop(); osc2.stop(); } catch {}
       ringOscillatorsRef.current = null;
-      if (isRingingRef.current && !isRingMuted && !(typeof document !== 'undefined' && document.hidden) && !isAppHidden) {
+      if (isRingingRef.current && !isRingMuted && !document.hidden && !isAppHidden) {
        vibrateTimeoutRef.current = setTimeout(playCycle, 4000);
       }
      }, 2000);
@@ -345,7 +345,10 @@ export default function VoiceCallCenter({ tickets = [], onAccept, level = 1 }: {
     }
    };
    if (ctx.state === 'suspended') { ctx.resume().then(playCycle).catch(playCycle); } else { playCycle(); }
-   if (typeof navigator !== 'undefined' && 'vibrate' in navigator && !isRingMuted && !(typeof document !== 'undefined' && document.hidden) && !isAppHidden) {
+   // Inside useEffect, so navigator and document always exist — the typeof
+   // guards that used to wrap these were unreachable-false and their
+   // negation always evaluated true (CodeQL js/trivial-conditional).
+   if ('vibrate' in navigator && !isRingMuted && !document.hidden && !isAppHidden) {
     const vibrateLoop = () => {
      try {
       if (!isRingingRef.current || isRingMuted || isAppHidden) return;
