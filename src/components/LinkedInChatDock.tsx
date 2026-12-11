@@ -225,7 +225,13 @@ export default function LinkedInChatDock({ ticket, isPaused }: { ticket?: any; i
   checkedLogs: /sign-in logs|audit logs|service health|dsregcmd|company portal/i.test(text),
   usedCorrectTool: /entra|intune|company portal|what if|bitlocker/i.test(text),
  });
- // console.log(`[OrbitDesk Advanced] Chat ${chatId} — Emp ${scores.empathy} Clar ${scores.clarity} Tech ${scores.technicalAccuracy} Flu ${scores.fluency} Lang ${scores.clientLanguage}`);
+ // The score was computed on every message and then discarded: the only
+ // thing that ever read it was this console.log, commented out during the
+ // lint refactor. Silent under test, visible otherwise so the scoring is
+ // actually observable to whoever is training against it.
+ if (process.env.NODE_ENV !== 'test') {
+   console.debug(`[OrbitDesk Advanced] Chat ${chatId} — Emp ${scores.empathy} Clar ${scores.clarity} Tech ${scores.technicalAccuracy} Flu ${scores.fluency} Lang ${scores.clientLanguage}`);
+ }
 
  const newMsg: Message = { id: `msg-${++messageIdRef.current}`, author: 'You', avatar: 'Y', text, time: 'Now', isYou: true };
  setOpenChats(prev => prev.map(c => c.id === chatId ? { ...c, messages: [...c.messages, newMsg] } : c));

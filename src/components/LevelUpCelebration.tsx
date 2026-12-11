@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { getLevelInfo } from '@/lib/progressEngine';
-import Logo from './Logo';
 
 interface Props {
  oldLevel: number;
@@ -46,7 +45,6 @@ export default function LevelUpCelebration({ oldLevel, newLevel, xp, ticketsReso
    left: Math.random() * 100,
   }));
  });
- const oldInfo = getLevelInfo(oldLevel);
  const newInfo = getLevelInfo(newLevel);
 
  useEffect(() => {

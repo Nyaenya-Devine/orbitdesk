@@ -394,7 +394,6 @@ export function calculateCommunicationScore(
  }
 
  // Confidence — avoid "I think maybe", "not sure"
- const confidenceMatches = FLUENCY_PATTERNS.confidence.filter(p => (p as RegExp).test ? (p as RegExp).test(lower) : lower.includes(p as unknown as string));
  let lowConfidenceCount = 0;
  [/i think maybe/i, /not sure/i, /might be/i, /could be/i, /probably/i, /i guess/i].forEach(p => {
   if (p.test(lower)) lowConfidenceCount++;

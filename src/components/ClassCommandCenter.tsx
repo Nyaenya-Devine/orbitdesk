@@ -124,7 +124,7 @@ interface Props {
 
 export default function ClassCommandCenter({ myProgress, userProfile }: Props) {
  const [classCode, setClassCode] = useState('ORBIT-2026-A');
- const [students, setStudents] = useState<StudentProgress[]>(mockStudents);
+ const [students] = useState<StudentProgress[]>(mockStudents);
  const [showCreateModal, setShowCreateModal] = useState(false);
  const [showJoinModal, setShowJoinModal] = useState(false);
  const [activeView, setActiveView] = useState<'overview' | 'live' | 'leaderboard' | 'insights' | 'export' | 'calls'>('overview');

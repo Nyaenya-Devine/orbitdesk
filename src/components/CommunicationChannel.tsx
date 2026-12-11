@@ -41,7 +41,7 @@ function getReply(msg: string, channel: string) {
  return { text: "P1 acknowledged — reviewing audit logs, Sign-in logs, What-If simulation, and Break Glass status.", action: "P1 triage" };
 }
 
-export default function CommunicationChannel({ compact = false, ticket }: { compact?: boolean; ticket?: any }) {
+export default function CommunicationChannel({ compact = false }: { compact?: boolean; ticket?: any }) {
  const [activeChannel, setActiveChannel] = useState('team-internal');
  const [messages, setMessages] = useState<Message[]>(initialMessages);
  const [newMessage, setNewMessage] = useState('');

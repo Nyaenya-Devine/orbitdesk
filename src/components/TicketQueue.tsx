@@ -19,7 +19,7 @@ const priorityConfig = {
  P4: { label: 'P4', bg: 'bg-zinc-500/10', text: 'text-zinc-400', border: 'border-zinc-500/20', dot: 'bg-zinc-500' },
 };
 
-export default function TicketQueue({ tickets, onSelectTicket, onAssign, selectedTicketId, isPaused }: Props) {
+export default function TicketQueue({ tickets, onSelectTicket, selectedTicketId, isPaused }: Props) {
  const [filter, setFilter] = useState<'all' | 'P1' | 'unassigned'>('all');
  const [search, setSearch] = useState('');
 

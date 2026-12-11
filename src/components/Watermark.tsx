@@ -3,14 +3,27 @@ import { useEffect } from 'react';
 
 export default function Watermark() {
   useEffect(() => {
-    // Console attribution — deters silent cloning
-    const style = 'color: #7c3aed; font-size: 12px; font-weight: bold;';
-    const style2 = 'color: #71717a; font-size: 11px;';
-    // console.log('%c◍ OrbitDesk — Modern Workplace Operations Lab', style);
-    // console.log('%c© 2026 Devine Nyaenya Ngorwe — Proprietary flagship — All rights reserved', style2);
-    // console.log('%cSource-available Noncommercial — No competing use — See LICENSE file', style2);
-    // console.log('%cLive: https://orbitdesk-gamma.vercel.app • Portfolio: https://devine-nyaenya-portfolio.vercel.app', style2);
-    // console.log('%cCommercial licensing: devinenyaenya@gmail.com', style2);
+    // Console attribution — deters silent cloning.
+    //
+    // These were commented out during the React 19 lint refactor to clear
+    // console.log warnings. That was collateral damage: this component's entire
+    // reason to exist is to print this banner, so commenting it out left a
+    // component that rendered nothing and printed nothing while the file still
+    // claimed to provide attribution. Because React fragments the argument
+    // list, `%c` formatting cannot be preserved across a single call — each
+    // line is emitted separately with its own directive.
+    const headline = 'color: #7c3aed; font-size: 12px; font-weight: bold;';
+    const detail = 'color: #71717a; font-size: 11px;';
+    const lines: Array<[string, string]> = [
+      ['%c◍ OrbitDesk — Modern Workplace Operations Lab', headline],
+      ['%c© 2026 Devine Nyaenya Ngorwe — Proprietary flagship — All rights reserved', detail],
+      ['%cSource-available Noncommercial — No competing use — See LICENSE file', detail],
+      ['%cLive: https://orbitdesk-gamma.vercel.app • Portfolio: https://devine-nyaenya-portfolio.vercel.app', detail],
+      ['%cCommercial licensing: devinenyaenya@gmail.com', detail],
+    ];
+    if (process.env.NODE_ENV === 'production') {
+      for (const [text, style] of lines) console.log(text, style);
+    }
 
     // Watermark in DOM for screenshot protection
     const el = document.createElement('div');

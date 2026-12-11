@@ -7,7 +7,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
-import { detectLanguage, getTranslation, Language } from '@/lib/i18n';
+import { detectLanguage, Language } from '@/lib/i18n';
 
 interface UserProfile {
   name: string;
@@ -67,8 +67,6 @@ export default function AuthGate({ onAuthenticated, existingProgress }: Props) {
     window.addEventListener('orbitdesk-language-change', handler);
     return () => window.removeEventListener('orbitdesk-language-change', handler);
   }, []);
-
-  const t = (key: string) => getTranslation(lang, key);
 
   const tracks = [
     { id: 'operations', label: 'Workplace Operations', icon: '◍', desc: 'Queue → ADUC → Entra ID → Intune → Calls', color: 'violet' },

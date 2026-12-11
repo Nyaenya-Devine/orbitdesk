@@ -17,7 +17,7 @@ interface Props {
 
 export default function ClassCallDock({ classCode, currentUserId, currentUserProfile }: Props) {
   const [calls, setCalls] = useState<ClassCall[]>([]);
-  const [incomingCall, setIncomingCall] = useState<ClassCall | null>(null);
+  const [, setIncomingCall] = useState<ClassCall | null>(null);
   const [activeCall, setActiveCall] = useState<ClassCall | null>(null);
   // The call timer is derived from a single ticking clock instead of an
   // effect that writes duration state (react-hooks/set-state-in-effect).

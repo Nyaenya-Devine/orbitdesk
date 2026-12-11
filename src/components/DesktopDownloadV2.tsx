@@ -1,5 +1,7 @@
 'use client';
-import { useState, useEffect, useSyncExternalStore } from 'react';
+import {
+  useSyncExternalStore,
+} from 'react';
 import Logo from './Logo';
 
 // Track the browser's standalone-mode query reactively. Reading it through

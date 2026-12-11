@@ -82,7 +82,7 @@ class ClassCallEngine {
         if (signal.to.id !== this.currentUserId && signal.from.id !== this.currentUserId) return;
         this.handleSignal(signal);
       };
-    } catch (e) {
+    } catch {
       console.warn('BroadcastChannel not supported, using localStorage fallback');
     }
   }

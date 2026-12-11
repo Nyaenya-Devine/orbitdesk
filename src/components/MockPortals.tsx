@@ -1,7 +1,7 @@
 'use client';
 import { Ticket } from '@/lib/ticketEngine';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+
 
 interface Props {
  ticket: Ticket | null;

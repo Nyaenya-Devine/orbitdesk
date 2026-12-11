@@ -90,10 +90,13 @@ const pause = (page, ms) => page.waitForTimeout(ms);
   await caption('OrbitDesk', 'Run the shift. Defend the change. Prove the outcome.', 'Modern Workplace operations practice without a production tenant.');
   await pause(page, 5000);
 
+  // The recording is written by Playwright when the context closes; the path is
+  // only worth printing when someone asks for it, so this uses the video handle
+  // rather than dropping it.
   const video = page.video();
   await context.close();
+  if (video && process.env.DEMO_VIDEO_PATH) console.log(await video.path());
   await browser.close();
-  // console.log(await video.path());
 })().catch((error) => {
   console.error(error);
   process.exit(1);

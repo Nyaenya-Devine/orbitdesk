@@ -12,7 +12,6 @@ autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
 
 let mainWindow;
-let updateAvailable = false;
 
 async function createWindow() {
   mainWindow = new BrowserWindow({
@@ -346,9 +345,23 @@ app.on('window-all-closed', () => {
 
 app.on('web-contents-created', (event, contents) => {
   contents.on('will-navigate', (event, navigationUrl) => {
-    const parsedUrl = new URL(navigationUrl);
+    // Compare parsed origins, not string prefixes. `startsWith` treats
+    // https://orbitdesk-gamma.vercel.app.evil.example as a trusted origin, which
+    // defeats the entire guard — and this guard is what stops a compromised
+    // renderer from navigating the Electron shell to an attacker's page. The
+    // previous code also parsed the URL and then never used the result.
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(navigationUrl);
+    } catch {
+      event.preventDefault();
+      log.warn(`Blocked navigation to unparseable URL: ${navigationUrl}`);
+      return;
+    }
     const allowedOrigins = ['http://localhost:3000', 'https://orbitdesk-gamma.vercel.app', 'https://orbitdesk.vercel.app'];
-    const isAllowed = allowedOrigins.some(o => navigationUrl.startsWith(o)) || navigationUrl.startsWith('file://');
+    const isAllowed =
+      parsedUrl.protocol === 'file:' ||
+      allowedOrigins.some((o) => new URL(o).origin === parsedUrl.origin);
     if (!isAllowed) {
       event.preventDefault();
       log.warn(`Blocked navigation to untrusted origin: ${navigationUrl}`);

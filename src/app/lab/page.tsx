@@ -50,8 +50,6 @@ export default function OrbitDeskV7() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [lang, setLang] = useState<Language>('en');
   const [studentMode, setStudentMode] = useState(true);
-  const [timeSpent, setTimeSpent] = useState(2);
-  const [weaknesses, setWeaknesses] = useState<Record<string, number>>({ BitLocker: 2, Entra: 1, GPO: 0 });
   const hydratedProgressSession = useRef<string | null>(null);
 
   const t = (key: string) => getTranslation(lang, key);
@@ -239,10 +237,6 @@ export default function OrbitDeskV7() {
     const baseXp = isBreached ? 5 : qa >= 85 ? difficultyXp + 15 : qa >= 70 ? difficultyXp + 5 : Math.floor(difficultyXp/2);
     const xpGain = baseXp + (state.checklist.lang ? 10 : 0) + (advancedScores.empathy >= 70 ? 5 : 0);
 
-    // Adapt later exercises to missed controls.
-    const tool = state.selectedTicket.requiredTools[0] || 'general';
-    if (qa < 70) setWeaknesses(prev => ({ ...prev, [tool]: (prev[tool] || 0) + 1 }));
-
     const newResolved = state.progress.ticketsResolved + 1;
     const newBreached = isBreached ? state.progress.ticketsBreached + 1 : state.progress.ticketsBreached;
     const newAvgCSAT = ((state.progress.avgCSAT * state.progress.ticketsResolved) + csat) / newResolved;
@@ -277,7 +271,6 @@ export default function OrbitDeskV7() {
 
     dispatch({ type: 'RESOLVE_TICKET', ticketId: state.selectedTicket.id, csat, qa, xpGain, newProgress, levelUp });
     addToast(`Resolved ${state.selectedTicket.code} • QA ${qa}% +${xpGain} XP`, isBreached ? 'warning' : 'success', 6000);
-    setTimeSpent(prev => prev + 1);
     setTimeout(() => dispatch({ type: 'REMOVE_TICKET', ticketId: state.selectedTicket!.id }), 1200);
   };
 

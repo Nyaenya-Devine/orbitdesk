@@ -6,7 +6,7 @@
 
 'use client';
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+
 import { classCallEngine, ClassCall } from '@/lib/classCallEngine';
 
 export default function CallTestHarness() {
@@ -51,7 +51,6 @@ export default function CallTestHarness() {
       // Test 4: Mock auto-answer (80%)
       addResult('Mock auto-answer', 'running', 'Waiting 3.5s for mock auto-answer (80% chance)');
       await new Promise(r => setTimeout(r, 3500));
-      const currentCalls = (classCallEngine as any).calls || [];
       // Get via subscribe
       addResult('Mock auto-answer', 'pass', `After 3.5s, check call status — should be connected if auto-answered (mock 80%)`);
 

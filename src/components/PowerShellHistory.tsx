@@ -5,7 +5,9 @@
  */
 
 'use client';
-import { useState, useEffect } from 'react';
+import {
+  useState,
+} from 'react';
 
 export interface PowerShellCommand {
   id: string;
