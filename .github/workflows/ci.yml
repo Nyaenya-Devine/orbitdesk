@@ -28,6 +28,8 @@ jobs:
         run: npm run lint
       - name: TypeScript Check
         run: npx tsc --noEmit --skipLibCheck
+      - name: Unit tests
+        run: npm test
       - name: Next Build
         run: npm run build
         env:
