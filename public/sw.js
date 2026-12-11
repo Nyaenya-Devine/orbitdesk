@@ -84,7 +84,13 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+// Only the app that registered this worker may drive it. Without this guard the
+// handlers below are reachable by postMessage from any origin: a hostile page
+// in another tab or frame could send FORCE_UPDATE, which deletes every cache
+// this worker owns and forces activation, or GET_VERSION, which leaks the build
+// identifier. event.origin is what distinguishes the real client from them.
 self.addEventListener('message', (event) => {
+  if (event.origin && event.origin !== self.location.origin) return;
   if (event.data && event.data.type === 'SKIP_WAITING') {
 
     self.skipWaiting();
