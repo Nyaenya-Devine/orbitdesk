@@ -5,7 +5,7 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "private": true,
-  "description": "OrbitDesk — Modern Workplace Operations Lab",
+  "description": "OrbitDesk \u2014 Modern Workplace Operations Lab",
   "author": "Devine Nyaenya <devinenyaenya@gmail.com>",
   "homepage": "https://github.com/Nyaenya-Devine/orbitdesk",
   "repository": {
@@ -56,27 +56,27 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript-eslint/eslint-plugin": "8.75.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "10.1.0",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.1",
     "eslint": "10.17.0",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
-    "lint-staged": "^17.6.0",
-    "playwright": "^1.66.0",
+    "lint-staged": "^17.7.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
     "wait-on": "^9.5.1",
-    "xmlbuilder2": "^5.1.1"
+    "xmlbuilder2": "^5.1.4"
   },
   "build": {
     "appId": "com.orbitdesk.lab",
     "productName": "OrbitDesk",
-    "copyright": "© 2026 Devine Nyaenya — OrbitDesk",
+    "copyright": "\u00a9 2026 Devine Nyaenya \u2014 OrbitDesk",
     "directories": {
       "output": "dist",
       "buildResources": "public"
