@@ -68,7 +68,7 @@
     "lint-staged": "^17.6.0",
     "playwright": "^1.66.0",
     "tailwindcss": "^4",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vitest": "^5.1.2",
     "wait-on": "^9.5.1",
     "xmlbuilder2": "^5.1.1"
